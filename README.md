@@ -20,3 +20,8 @@ Email: soporte@pagonex.net
 
 ---
 © 2025 PagoNex S.A.S. - Bogotá, Colombia
+
+## SDKs
+- Python: `pip install pagonex-sdk`
+- Node.js: `npm install @pagonex/sdk`
+- PHP: `composer require pagonex/sdk`
