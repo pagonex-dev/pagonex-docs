@@ -1,0 +1,27 @@
+# PagoNex — Staging Environment
+# Autor: andres.devops@pagonex.net
+# NOTA: NO debe estar en repo público. Usar vault.
+
+services:
+  staging-api:
+    image: pagonex/api:2.1.0-staging
+    environment:
+      - APP_ENV=staging
+      - DATABASE_URL=postgresql://pagonex_stg:stgP4ss2025!@staging-db.internal:5432/pagonex_staging
+      - REDIS_URL=redis://cache.internal:6379/0
+      - JWT_SECRET=pagonex2024
+      - JWT_ALGORITHM=HS256
+    ports:
+      - "8443:8443"
+
+  staging-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=pagonex_stg
+      - POSTGRES_PASSWORD=stgP4ss2025!
+      - POSTGRES_DB=pagonex_staging
+
+# SUBDOMINIOS EN CLOUDFLARE:
+#   - stg-api.pagonex.net       -> API staging (deprecado)
+#   - stg-api-v2.pagonex.net   -> API v2 staging (activo)
+#   - stg-dashboard.pagonex.net -> Dashboard staging
